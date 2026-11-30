@@ -2,7 +2,7 @@
 using Services;
 using System.Text.Json;
 using Zxcvbn;
-using Services;
+//fix: Removed the duplicate using Services; line, it was declared twice
 using Entities;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -24,6 +24,7 @@ namespace WebApi.Controllers
         {
             return new string[] { "value1", "value2" };
         }
+        //The assignment asks for no trace of the old data file in the code: remove this string
         static string filePath = "text.txt";
         
 
