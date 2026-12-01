@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Services
 {
+    //The assignment asks layer classes to be public: write public class CategoryService
     internal class CategoryService : ICategoryService
     {
         ICategoryRepository categoryRepository;

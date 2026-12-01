@@ -3,6 +3,7 @@
 
 namespace Entities
 {
+    //Why is User declared twice? Models/User.cs already has a User class in the Entities namespace: which one should stay?
     public class User
     {
         [EmailAddress]
