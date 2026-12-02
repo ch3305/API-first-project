@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Repositories
 {
-    internal class OrderRepository:IOrderRepository
+    public class OrderRepository:IOrderRepository
     {
         StoreDbContext storeDb;
         public OrderRepository(StoreDbContext db)
@@ -15,7 +15,10 @@ namespace Repositories
         }
         public async Task<Order> GetOrderById(int id)
         {
-            return await storeDb.Orders.FirstOrDefaultAsync(o => o.Id == id);
+            var order = await storeDb.Orders.FirstOrDefaultAsync(o => o.Id == id);
+            if(order == null)
+                return null;
+            return order;
         }
         public async Task<Order> PostOrder(Order order)
         {

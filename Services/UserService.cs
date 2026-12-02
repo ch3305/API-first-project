@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Text;
 using Repositories;
 using Entities;
+using AutoMapper;
+using DTO_s;
 
 namespace Services
 {
@@ -10,9 +12,11 @@ namespace Services
     {
 
         IUserRepository ur;
-        public UserService(IUserRepository userRepository)
+        IMapper mapper;
+        public UserService(IUserRepository userRepository, IMapper mapper)
         {
             ur= userRepository;
+            this.mapper = mapper;
         }
         //public IEnumerable<User> GetAllUsers()
         //{
@@ -25,13 +29,15 @@ namespace Services
                 return user;
             return null;
         }
-        public User GetUserById(int id)
+        public UserDTOPResponeById GetUserById(int id)
         {
-            return ur.GetUserById(id);
+            var user = ur.GetUserById(id);
+            return mapper.Map<UserDTOPResponeById>(user);
         }
-        public Task<User> AddUser(User user)
+        public Task<UserDTORequest> AddUser(User user)
         {
-            return ur.AddUser(user);
+            var createdUser = ur.AddUser(user);
+            return Task.FromResult(mapper.Map<UserDTORequest>(createdUser));
         }
 
         public void DeleteUser(int id)

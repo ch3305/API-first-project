@@ -2,7 +2,7 @@
 
 namespace Repositories
 {
-    internal interface IProductRepository
+    public interface IProductRepository
     {
        Task<IEnumerable<Product>> GetProducts();
     }

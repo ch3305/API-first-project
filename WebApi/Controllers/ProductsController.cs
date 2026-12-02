@@ -1,4 +1,6 @@
 ﻿using Entities;
+using DTO_s;
+using Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
@@ -8,9 +10,9 @@ namespace WebApi.Controllers
 
     public class ProductsController:ControllerBase
     {
-            IProductsService productsService;
+            IProductService productsService;
 
-            public ProductsController(IProductsService productsService)
+            public ProductsController(IProductService productsService)
             {
                 this.productsService = productsService;
             }
@@ -18,9 +20,9 @@ namespace WebApi.Controllers
             // GET: api/<ProductsController>
             [HttpGet]
 
-            public async Task<ActionResult<IEnumerable<Product>>> Get()
+            public async Task<ActionResult<IEnumerable<ProductDTOResponse>>> Get()
             {
-                IEnumerable<Product> products = await productsService.GetProductsAsync();
+                IEnumerable<ProductDTOResponse> products = await productsService.GetProducts();
                 if (products != null)
                     return Ok(products);
                 else

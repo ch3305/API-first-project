@@ -2,7 +2,7 @@
 
 namespace Repositories
 {
-    internal interface ICategoryRepository
+    public interface ICategoryRepository
     {
         Task<IEnumerable<Category>> GetCategories();
         Task<Category> GetCategoryById(int id);

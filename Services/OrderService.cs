@@ -1,25 +1,32 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using AutoMapper;
+using DTO_s;
 using Entities;
-using Microsoft.EntityFrameworkCore;    
+using Microsoft.EntityFrameworkCore;
+using Repositories;
 
 namespace Services
 {
-    internal class OrderService: IOrderService
+    public class OrderService: IOrderService
     {
         IOrderRepository orderRepository;
-        public OrderService(IOrderRepository orderRepository)
+        IMapper mapper;
+        public OrderService(IOrderRepository orderRepository,IMapper mapper)
         {
             this.orderRepository = orderRepository;
+            this.mapper = mapper;
         }
-        public async Task<Order> PostOrder(Order order)
+        public async Task<OrderDTOResponse> PostOrder(Order order)
         {
-            return await orderRepository.PostOrder(order);
+            var createdOrder = await orderRepository.PostOrder(order);
+            return  mapper.Map<OrderDTOResponse>(createdOrder);
         }
-        public async Task<Order> GetOrderById(int id)
+        public async Task<OrderDTOResponse> GetOrderById(int id)
         {
-            return await orderRepository.GetOrderById(id);
+            var order = await orderRepository.GetOrderById(id);
+            return mapper.Map<OrderDTOResponse>(order);
         }
     }
 }

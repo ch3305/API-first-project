@@ -1,9 +1,10 @@
-﻿using Entities;
+﻿using DTO_s;
+using Entities;
 
 namespace Services
 {
-    internal interface IProductService
+    public interface IProductService
     {
-       Task<IEnumerable<Product>> GetProducts();
+       Task<IEnumerable<ProductDTOResponse>> GetProducts();
     }
 }

@@ -1,10 +1,11 @@
-﻿using Entities;
+﻿using DTO_s;
+using Entities;
 
 namespace Services
 {
-    internal interface IOrderService
+    public interface IOrderService
     {
-       Task<Order> PostOrder(Order order);
-       Task<Order> GetOrderById(int id);
+       Task<OrderDTOResponse> PostOrder(Order order);
+       Task<OrderDTOResponse> GetOrderById(int id);
     }
 }

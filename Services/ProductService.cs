@@ -1,17 +1,27 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using AutoMapper;
+using DTO_s;
 using Entities;
 using Microsoft.EntityFrameworkCore;
+using Repositories;
 
 namespace Services
 {
-    internal class ProductService : IProductService
+    public class ProductService : IProductService
     {
         IProductRepository productRepository;
-        public async Task<IEnumerable<Product>> GetProducts()
+        IMapper mapper;
+        public ProductService(IProductRepository productRepository, IMapper mapper)
         {
-            return await productRepository.GetProducts();
+            this.productRepository = productRepository;
+            this.mapper = mapper;
+        }
+        public async Task<IEnumerable<ProductDTOResponse>> GetProducts()
+        {
+            var products = await productRepository.GetProducts();
+            return products.Select(p => mapper.Map<ProductDTOResponse>(p));
         }
     }
 }

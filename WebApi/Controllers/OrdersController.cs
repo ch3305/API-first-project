@@ -1,5 +1,7 @@
-﻿using Entities;
+﻿using DTO_s;
+using Entities;
 using Microsoft.AspNetCore.Mvc;
+using Services;
 
 namespace WebApi.Controllers
 {
@@ -8,8 +10,8 @@ namespace WebApi.Controllers
 
     public class OrdersController: ControllerBase
     {     
-            IOrdersService ordersService;
-            public OrdersController(IOrdersService ordersService)
+            IOrderService ordersService;
+            public OrdersController(IOrderService ordersService)
             {
                 this.ordersService = ordersService;
             }
@@ -24,18 +26,17 @@ namespace WebApi.Controllers
 
             // GET api/<OrdersController>/5
             [HttpGet("{id}")]
-            public async Task<Order> Get(int id)
+            public async Task<OrderDTOResponse> Get(int id)
             {
                 return await ordersService.GetOrderById(id);
             }
 
             // POST api/<OrdersController>
             [HttpPost]
-            public async Task<ActionResult<Order>> Post([FromBody] Order order)
+            public async Task<ActionResult<OrderDTOResponse>> Post([FromBody] Order order)
             {
-                await ordersService.PostOrder(order);
-                return CreatedAtAction(nameof(Get), new { id = order.Id }, order);
-
+                OrderDTOResponse createdOrder = await ordersService.PostOrder(order);
+                return CreatedAtAction(nameof(Get), new { id = order.Id }, createdOrder);
             }
 
             // PUT api/<OrdersController>/5

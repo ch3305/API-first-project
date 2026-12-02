@@ -1,10 +1,11 @@
-﻿using Entities;
+﻿using DTO_s;
+using Entities;
 
 namespace Services
 {
-    internal interface ICategoryService
+    public interface ICategoryService
     {
-        Task<IEnumerable<Category>> GetCategories();
-        Task<Category> GetCategoryById(int id);
+        Task<IEnumerable<CategoryDTOResponse>> GetCategories();
+        Task<CategoryDTOResponse> GetCategoryById(int id);
     }
 }

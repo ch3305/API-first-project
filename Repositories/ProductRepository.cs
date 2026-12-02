@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Repositories
 {
-    internal class ProductRepository : IProductRepository
+    public class ProductRepository : IProductRepository
     {
         StoreDbContext _dbContent;
         public ProductRepository(StoreDbContext db)

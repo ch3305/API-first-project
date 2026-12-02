@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Services;
-using System.Text.Json;
-using Zxcvbn;
-using Services;
+﻿using System.Text.Json;
+using DTO_s;
 using Entities;
+using Microsoft.AspNetCore.Mvc;
+using Services;
+using Services;
+using Zxcvbn;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -29,9 +30,9 @@ namespace WebApi.Controllers
 
         // GET api/<Users>/5
         [HttpGet("{id}")]
-        public ActionResult<User> Get(int id)
+        public ActionResult<UserDTOPResponeById> GetUserById(int id)
         {
-            User user = _userService.GetUserById(id);
+            UserDTOPResponeById user = _userService.GetUserById(id);
             if (user == null)
                 return NotFound();
             return user;
@@ -40,7 +41,7 @@ namespace WebApi.Controllers
 
         // POST api/<Users>
         [HttpPost]
-        public async Task<ActionResult<User>> Post([FromBody] User PostUser)
+        public async Task<ActionResult<UserDTORequest>> Post([FromBody] User PostUser)
         {
             var result = Zxcvbn.Core.EvaluatePassword((PostUser.Password));
 

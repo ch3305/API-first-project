@@ -1,5 +1,8 @@
-﻿using Entities;
+﻿using DTO_s;
+using Entities;
 using Microsoft.AspNetCore.Mvc;
+using Repositories;
+using Services;
 
 namespace WebApi.Controllers
 {
@@ -17,11 +20,9 @@ namespace WebApi.Controllers
             }
             // GET: api/<CategoryController>
             [HttpGet]
-            public async Task<ActionResult<IEnumerable<Category>>> Get()
+            public async Task<ActionResult<IEnumerable<CategoryDTOResponse>>> Get()
             {
-
-
-                IEnumerable<Category> categories = await categoryService.GetCategories();
+                IEnumerable<CategoryDTOResponse > categories = await categoryService.GetCategories();
                 if (categories != null)
                     return Ok(categories);
                 else
@@ -37,8 +38,9 @@ namespace WebApi.Controllers
 
             // POST api/<CategoryController>
             [HttpPost]
-            public void Post([FromBody] string value)
+            public void Post([FromBody] CategoryDTORequest value)
             {
+                
             }
 
             // PUT api/<CategoryController>/5

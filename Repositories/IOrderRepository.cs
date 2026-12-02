@@ -2,7 +2,7 @@
 
 namespace Repositories
 {
-    internal interface IOrderRepository
+    public interface IOrderRepository
     {
         Task<Order> GetOrderById(int id);
         Task<Order> PostOrder(Order order);

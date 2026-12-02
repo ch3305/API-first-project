@@ -26,7 +26,7 @@ public partial class StoreDbContext : DbContext
 
     public virtual DbSet<Product> Products { get; set; }
 
-    public virtual DbSet<User> Users { get; set; }
+    public virtual DbSet<UserDTOResponse> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -104,7 +104,7 @@ public partial class StoreDbContext : DbContext
                 .HasConstraintName("FK_Products_Categories");
         });
 
-        modelBuilder.Entity<User>(entity =>
+        modelBuilder.Entity<UserDTOResponse>(entity =>
         {
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Email)

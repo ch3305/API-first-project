@@ -1,14 +1,15 @@
 ﻿
+using DTO_s;
 using Entities;
-namespace Services
-{
+using Repositories;
+
+
     public interface IUserService
     {
-        Task<User> AddUser(User user);
+        Task<UserDTORequest> AddUser(User user);
         void DeleteUser(int id);
-       // Task<IEnumerable<User>> GetAllUsers();
-        User GetUserById(int id);
+
+        UserDTOPResponeById GetUserById(int id);
         User Login(LoginUser loginUser);
         Task<bool> Update(User user);
     }
-}
