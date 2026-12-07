@@ -1,16 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace DTO_s
+﻿namespace DTO_s
 {
     public record CategoryDTOResponse(
-        int id,
-        string name
+        int Id,
+        string CategoryName
     );
-    public record CategoryDTORequest(
-   
-        string name
-    );
-
 }

@@ -1,17 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace DTO_s
+﻿namespace DTO_s
 {
-    public record OrderDTOReqeust(
-        int userId
-        
+  
+    public record OrderDTORequest(
+        int UserId,
+        List<OrderItemDTOPost> OrderItems
     );
-    public record OrderDTOResponse(
-       int id,
-       int userId,
-       List<OrderItemDTORequest> orderItems
-   );
 
+  
+    public record OrderDTOResponse(
+        int Id,
+        int UserId,
+        DateOnly Date,
+        decimal OrderSum,
+        List<OrderItemDTOResponse> OrderItems
+
+    );
 }

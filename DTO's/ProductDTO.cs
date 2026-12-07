@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace DTO_s
+﻿namespace DTO_s
 {
-   
     public record ProductDTOResponse(
         int Id,
-        string Name,
+        string ProductName,
         string Description,
         decimal Price,
-        string CategoryName 
+        CategoryDTOResponse Category
     );
-
 }

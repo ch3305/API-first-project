@@ -2,5 +2,6 @@
 {
     public interface IPasswordService
     {
+        bool IsPasswordStrong(string password);
     }
 }

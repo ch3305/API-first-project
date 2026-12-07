@@ -1,21 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace DTO_s
+﻿namespace DTO_s
 {
+   
+    public record OrderItemDTOPost(
+        int ProductId,
+        int Quantity
+    );
+
+    
     public record OrderItemDTOResponse(
         int Id,
         int OrderId,
-        int ProductId,
-        string ProductName,
+        ProductDTOResponse Product,
         int Quantity
     );
-    public record OrderItemDTORequest(
-       int ProductId,
-       string ProductName,
-       int Quantity
-   );
-
-
 }

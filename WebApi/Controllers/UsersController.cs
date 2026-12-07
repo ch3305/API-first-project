@@ -1,12 +1,8 @@
-﻿using System.Text.Json;
+﻿using AutoMapper;
 using DTO_s;
 using Entities;
 using Microsoft.AspNetCore.Mvc;
 using Services;
-using Services;
-using Zxcvbn;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace WebApi.Controllers
 {
@@ -14,74 +10,68 @@ namespace WebApi.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        IUserService _userService;
-        public UsersController(IUserService userService)
+        private readonly IUserService _userService;
+        private readonly IPasswordService _passwordService;
+        private readonly IMapper _mapper;
+
+        public UsersController(IUserService userService, IPasswordService passwordService, IMapper mapper)
         {
             _userService = userService;
+            _passwordService = passwordService;
+            _mapper = mapper;
         }
-        // GET: api/<Users>
-        [HttpGet]
-        public IEnumerable<string>Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-        static string filePath = "text.txt";
-        
 
-        // GET api/<Users>/5
         [HttpGet("{id}")]
-        public ActionResult<UserDTOPResponeById> GetUserById(int id)
+        public ActionResult<UserDTOResponse> GetUserById(int id)
         {
-            UserDTOPResponeById user = _userService.GetUserById(id);
+            var user = _userService.GetUserById(id);
             if (user == null)
                 return NotFound();
-            return user;
-
+            return Ok(user);
         }
 
-        // POST api/<Users>
         [HttpPost]
-        public async Task<ActionResult<UserDTORequest>> Post([FromBody] User PostUser)
+        public async Task<ActionResult<UserDTOResponse>> Post([FromBody] UserDTORequest request)
         {
-            var result = Zxcvbn.Core.EvaluatePassword((PostUser.Password));
+            //if (string.IsNullOrWhiteSpace(request.Password) ||
+            //    !_passwordService.IsPasswordStrong(request.Password))
+            //{
+            //    return BadRequest(new { message = "הסיסמה חלשה מדי. יש לבחור סיסמה חזקה יותר." });
+            //}
 
-            if (result.Score <2)
-            {
-                return BadRequest(new { message = "הסיסמה חלשה מדי. יש לבחור סיסמה חזקה יותר." });
+            var user = _mapper.Map<User>(request);
+            user.Id = 0;
 
-            }
-            await _userService.AddUser(PostUser);
-            return CreatedAtAction(nameof(Get), new { id = PostUser.Id }, PostUser);
-
+            var created = await _userService.AddUser(user);
+            return CreatedAtAction(nameof(GetUserById), new { id = created.Id }, created);
         }
+
         [HttpPost("Login")]
-        public async Task<ActionResult<User>> Post([FromBody] LoginUser PostUser)
+        public ActionResult<UserDTOResponse> Login([FromBody] LoginUser loginUser)
         {
-            User user = _userService.Login(PostUser);
-            if (user != null)
-                return Ok(user);
-            return NotFound();
-
-        }
-        // PUT api/<Users>/5
-        [HttpPut("{id}")]
-        public async Task<ActionResult<User>> Put(int id, [FromBody] User user)
-        {
+            var user = _userService.Login(loginUser);
             if (user == null)
-                return BadRequest();
+                return Unauthorized();
+            return Ok(user);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Put(int id, [FromBody] UserDTORequest request)
+        {
+            var user = _mapper.Map<User>(request);
+            user.Id = id;
+
             var updated = await _userService.Update(user);
             if (!updated)
                 return NotFound();
-
-            return Ok(user);
+            return NoContent();
         }
-        
 
-        // DELETE api/<Users>/5
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            _userService.DeleteUser(id);
+            await _userService.DeleteUser(id);
+            return NoContent();
         }
     }
 }

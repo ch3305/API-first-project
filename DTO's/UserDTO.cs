@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace DTO_s
+﻿namespace DTO_s
 {
     public record UserDTORequest(
         int Id,
@@ -11,16 +7,11 @@ namespace DTO_s
         string Email,
         string Password
     );
-    public record UserDTOPResponeById(
-        int Id
-       
+
+    public record UserDTOResponse(
+        int Id,
+        string Email,
+        string FirstName,
+        string LastName
     );
-    public record UserDTOPRespone(
-       int Id,
-         string Email,
-         string Password
-
-   );
-
-
 }

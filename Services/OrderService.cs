@@ -21,7 +21,7 @@ namespace Services
         public async Task<OrderDTOResponse> PostOrder(Order order)
         {
             var createdOrder = await orderRepository.PostOrder(order);
-            return  mapper.Map<OrderDTOResponse>(createdOrder);
+            return  mapper.Map<Order,OrderDTOResponse>(createdOrder);
         }
         public async Task<OrderDTOResponse> GetOrderById(int id)
         {

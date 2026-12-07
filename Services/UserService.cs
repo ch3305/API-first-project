@@ -1,54 +1,47 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Repositories;
-using Entities;
-using AutoMapper;
+﻿using AutoMapper;
 using DTO_s;
+using Entities;
+using Repositories;
 
 namespace Services
 {
     public class UserService : IUserService
     {
+        private readonly IUserRepository ur;
+        private readonly IMapper mapper;
 
-        IUserRepository ur;
-        IMapper mapper;
         public UserService(IUserRepository userRepository, IMapper mapper)
         {
-            ur= userRepository;
+            ur = userRepository;
             this.mapper = mapper;
         }
-        //public IEnumerable<User> GetAllUsers()
-        //{
-        //    return ur.GetAllUsers();
-        //}
-        public User Login(LoginUser loginUser)
+
+        public UserDTOResponse Login(LoginUser loginUser)
         {
-            User user = ur.Login(loginUser);
-            if (user != null)
-                return user;
-            return null;
-        }
-        public UserDTOPResponeById GetUserById(int id)
-        {
-            var user = ur.GetUserById(id);
-            return mapper.Map<UserDTOPResponeById>(user);
-        }
-        public Task<UserDTORequest> AddUser(User user)
-        {
-            var createdUser = ur.AddUser(user);
-            return Task.FromResult(mapper.Map<UserDTORequest>(createdUser));
+            var user = ur.Login(loginUser);
+            return user == null ? null : mapper.Map<UserDTOResponse>(user);
         }
 
-        public void DeleteUser(int id)
+        public UserDTOResponse GetUserById(int id)
         {
-            ur.DeleteUser(id);
+            var user = ur.GetUserById(id);
+            return user == null ? null : mapper.Map<UserDTOResponse>(user);
+        }
+
+        public async Task<UserDTOResponse> AddUser(User user)
+        {
+            var createdUser = await ur.AddUser(user);
+            return mapper.Map<UserDTOResponse>(createdUser);
+        }
+
+        public async Task<bool> DeleteUser(int id)
+        {
+            return await ur.DeleteUser(id);
         }
 
         public Task<bool> Update(User user)
         {
             return ur.UpdateUser(user);
         }
-
     }
 }

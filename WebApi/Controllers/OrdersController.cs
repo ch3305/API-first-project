@@ -1,4 +1,5 @@
-﻿using DTO_s;
+﻿using AutoMapper;
+using DTO_s;
 using Entities;
 using Microsoft.AspNetCore.Mvc;
 using Services;
@@ -7,49 +8,44 @@ namespace WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    public class OrdersController : ControllerBase
+    {
+        private readonly IOrderService _orderService;
+        private readonly IMapper _mapper;
 
-    public class OrdersController: ControllerBase
-    {     
-            IOrderService ordersService;
-            public OrdersController(IOrderService ordersService)
-            {
-                this.ordersService = ordersService;
-            }
+        public OrdersController(IOrderService orderService, IMapper mapper)
+        {
+            _orderService = orderService;
+            _mapper = mapper;
+        }
 
+        // GET api/Orders/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<OrderDTOResponse>> GetOrderById(int id)
+        {
+            var order = await _orderService.GetOrderById(id);
+            if (order == null)
+                return NotFound();
+            return Ok(order);
+        }
 
-            // GET: api/<OrdersController>
-            [HttpGet]
-            public IEnumerable<string> Get()
-            {
-                return new string[] { "value1", "value2" };
-            }
+        // POST api/Orders
+        [HttpPost]
+        public async Task<ActionResult<OrderDTOResponse>> Post([FromBody] OrderDTORequest request)
+        {
+            if (request.OrderItems == null || request.OrderItems.Count == 0)
+                return BadRequest(new { message = "ההזמנה חייבת לכלול לפחות מוצר אחד." });
 
-            // GET api/<OrdersController>/5
-            [HttpGet("{id}")]
-            public async Task<OrderDTOResponse> Get(int id)
-            {
-                return await ordersService.GetOrderById(id);
-            }
+            if (request.OrderItems.Any(i => i.Quantity <= 0))
+                return BadRequest(new { message = "הכמות של כל מוצר חייבת להיות גדולה מאפס." });
 
-            // POST api/<OrdersController>
-            [HttpPost]
-            public async Task<ActionResult<OrderDTOResponse>> Post([FromBody] Order order)
-            {
-                OrderDTOResponse createdOrder = await ordersService.PostOrder(order);
-                return CreatedAtAction(nameof(Get), new { id = order.Id }, createdOrder);
-            }
+            var order = _mapper.Map<Order>(request);
 
-            // PUT api/<OrdersController>/5
-            [HttpPut("{id}")]
-            public void Put(int id, [FromBody] string value)
-            {
-            }
+            var created = await _orderService.PostOrder(order);
+            if (created == null)
+                return BadRequest(new { message = "אחד המוצרים בהזמנה לא קיים." });
 
-            // DELETE api/<OrdersController>/5
-            [HttpDelete("{id}")]
-            public void Delete(int id)
-            {
-            }
-        
+            return CreatedAtAction(nameof(GetOrderById), new { id = created.Id }, created);
+        }
     }
 }

@@ -1,21 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Entities;
+﻿using Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Repositories
 {
     public class ProductRepository : IProductRepository
     {
-        StoreDbContext _dbContent;
+        private readonly StoreDbContext _dbContext;
+
         public ProductRepository(StoreDbContext db)
         {
-            _dbContent = db;
+            _dbContext = db;
         }
+
         public async Task<IEnumerable<Product>> GetProducts()
         {
-            return await _dbContent.Products.ToListAsync();
+            return await _dbContext.Products
+                .Include(p => p.Category)
+                .ToListAsync();
         }
     }
 }

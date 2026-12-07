@@ -2,6 +2,7 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
+using DTO_s;
 
 
 namespace Entities;
@@ -18,6 +19,6 @@ public partial class Order
 
     public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 
-    public virtual UserDTOResponse User { get; set; }
+    public virtual User User { get; set; }
 }
 

@@ -76,10 +76,10 @@ const passwordCheck = async () => {
     if (progressBar) {
         progressBar.value = score;
     }
-    if (score < 2) {
-        alert("הסיסמה חלשה מדי! יש להזין סיסמה חזקה יותר ציון נדרש: לפחות 2");
-        return false; 
-    }
+    // if (score < 2) {
+    //     alert("הסיסמה חלשה מדי! יש להזין סיסמה חזקה יותר ציון נדרש: לפחות 2");
+    //     return false; 
+    // }
 
     alert(`חוזק הסיסמה תקין (ציון: ${score})`);
     return true;

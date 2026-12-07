@@ -1,15 +1,14 @@
-﻿
-using DTO_s;
+﻿using DTO_s;
 using Entities;
-using Repositories;
 
-
+namespace Services
+{
     public interface IUserService
     {
-        Task<UserDTORequest> AddUser(User user);
-        void DeleteUser(int id);
-
-        UserDTOPResponeById GetUserById(int id);
-        User Login(LoginUser loginUser);
+        Task<UserDTOResponse> AddUser(User user);
+        Task<bool> DeleteUser(int id);
+        UserDTOResponse GetUserById(int id);
+        UserDTOResponse Login(LoginUser loginUser);
         Task<bool> Update(User user);
     }
+}
