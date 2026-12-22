@@ -16,12 +16,15 @@ namespace Services
             this.mapper = mapper;
         }
 
+        //The assignment asks all functions to use async/await: return Task<UserDTOResponse> and await the repository call
+        //The assignment asks to write a log message with ILogger when a user logs in: receive ILogger<UserService> in the constructor and call it here
         public UserDTOResponse Login(LoginUser loginUser)
         {
             var user = ur.Login(loginUser);
             return user == null ? null : mapper.Map<UserDTOResponse>(user);
         }
 
+        //The assignment asks all functions to use async/await: return Task<UserDTOResponse> and await the repository call
         public UserDTOResponse GetUserById(int id)
         {
             var user = ur.GetUserById(id);
