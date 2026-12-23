@@ -12,11 +12,13 @@ namespace Repositories
             this.context = context;
         }
 
+        //The assignment asks all functions to use async/await: return Task<User> and await FirstOrDefaultAsync()
         public User GetUserById(int id)
         {
             return context.Users.FirstOrDefault(u => u.Id == id);
         }
 
+        //The assignment asks all functions to use async/await: return Task<User> and await FirstOrDefaultAsync()
         public User Login(LoginUser loginUser)
         {
             return context.Users.FirstOrDefault(u => u.Email == loginUser.email && u.Password == loginUser.password);
